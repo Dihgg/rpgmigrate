@@ -1,0 +1,56 @@
+{
+  "name": "rpgmigrate",
+  "version": "1.0.0",
+  "description": "Package RPG Maker MV and MZ games for macOS or Linux with Electron.",
+  "bin": {
+    "rpgmigrate": "scripts/build.js"
+  },
+  "files": [
+    "app",
+    "assets",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node --check scripts/build.js && node --check app/main.js && node --check app/preload.js",
+    "test": "node --test",
+    "prepublishOnly": "npm run check && npm test",
+    "release": "commit-and-tag-version",
+    "release:patch": "commit-and-tag-version --release-as patch",
+    "release:minor": "commit-and-tag-version --release-as minor",
+    "release:major": "commit-and-tag-version --release-as major"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dihgg/rpgmigrate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dihgg/rpgmigrate/issues"
+  },
+  "homepage": "https://github.com/Dihgg/rpgmigrate#readme",
+  "keywords": [
+    "rpg-maker",
+    "rpg-maker-mv",
+    "rpg-maker-mz",
+    "electron",
+    "macos",
+    "linux",
+    "cli"
+  ],
+  "author": "Diego Lopes <dihgg@dihgg.com>",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@electron/get": "5.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "commit-and-tag-version": "^13.3.0"
+  }
+}
